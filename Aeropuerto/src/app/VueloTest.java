@@ -42,34 +42,50 @@ class VueloTest {
 	}
 	
 	@Test
-	void testToString() {
-		Viajero viaj = new Viajero("Jonathan", "Giles", "DNI", "Español" );
+	void testToStringMetodoAgregar() {
 		
+		Viajero viajero = new Viajero("Jonathan", "Giles", "DNI", "Español" );
 		
-		Piloto pil = new Piloto("David", "Garcia", "Dni", "Codigo", 10);
+		Piloto piloto = new Piloto("David", "Garcia", "Dni", "Codigo", 10);
+		
 		Vuelo vuel = new Vuelo();
 		
-		vuel.agregarPasajero(viaj);
-		
+		vuel.agregarPasajero(viajero);
 		vuel.setCodigoVuelo("Codigo");
-		vuel.setPiloto(pil);
+		vuel.setPiloto(piloto);
 		vuel.setNumeroPasajeros(100);
 		vuel.setPrecioPorPasajero(1000);
 	
-		
-		
 		String texto = vuel.toString();
+				
+		assertTrue(texto.contains("Jonathan")); 
 		
-		assertTrue(texto.contains("David"));
+	}
+		
+		@Test 
+		void testObtenerPrecioVuelo() {
+			
+			Viajero viajero = new Viajero("Jonathan", "Giles", "DNI", "Español" );
+			
+			Piloto piloto = new Piloto("David", "Garcia", "Dni", "Codigo", 10);
+			
+			Vuelo vuel = new Vuelo();
+			
+			vuel.agregarPasajero(viajero);
+			vuel.setCodigoVuelo("Codigo");
+			vuel.setPiloto(piloto);
+			vuel.setNumeroPasajeros(100);
+			vuel.setPrecioPorPasajero(1000);
+			
+			assertEquals(100000.0, vuel.obtenerPrecioVuelo());
+			
+		}
+		
+		
 		
 	}
 	
-  /* Viajero pasajero = new Viajero("Jonathan", "Giles", "DNI", "Español" );
 	
-	Piloto pil = new Piloto("David", "Garcia", "Dni", "Codigo", 10);
-	Vuelo vuel = new Vuelo("Codigo", pil, 100, 1000);
-	vuel.agregarPasajero(pasajero);
+ 
 	
-	String texto = vuel.toString();
-	assertTrue(texto.contains("David"));*/
-}
+

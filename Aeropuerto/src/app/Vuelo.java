@@ -10,6 +10,7 @@ public class Vuelo {
     protected ArrayList<Viajero> listaPasajeros;
 
     public Vuelo() {
+    	this.listaPasajeros = new ArrayList<>();
     }
 
     public Vuelo(String codigo, Piloto piloto, int numPasajeros, int precio) {
@@ -34,13 +35,26 @@ public class Vuelo {
     public void setCodigoVuelo(String c) { codigoVuelo = c; }
 
     public Piloto getPiloto() { return piloto; }
-    public void setPiloto(Piloto p) { piloto = p; }
+    
+    public void setPiloto(Piloto p) { 
+    	piloto = p; 
+    	}
 
-    public int getNumeroPasajeros() { return numeroPasajeros; }
-    public void setNumeroPasajeros(int n) { numeroPasajeros = n; }
+    public int getNumeroPasajeros() { 
+    	return numeroPasajeros; 
+    	}
+    
+    public void setNumeroPasajeros(int n) { 
+    	numeroPasajeros = n; 
+    	}
 
-    public int getPrecioPorPasajero() { return precioPorPasajero; }
-    public void setPrecioPorPasajero(int p) { precioPorPasajero = p; }
+    public int getPrecioPorPasajero() { 
+    	return precioPorPasajero; 
+    	}
+    
+    public void setPrecioPorPasajero(int p) { 
+    	precioPorPasajero = p; 
+    	}
 
     public double obtenerPrecioVuelo() {
         return numeroPasajeros * precioPorPasajero;

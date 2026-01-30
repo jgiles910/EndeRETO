@@ -13,11 +13,20 @@ public class VueloCharter extends Vuelo {
         this.maximoPasajeros = 200;
     }
 
-    public double getRecargoCharter() { return recargoCharter; }
-    public void setRecargoCharter(double r) { recargoCharter = r; }
+    public double getRecargoCharter() {
+    	return recargoCharter; 
+    	}
     
-    public int getMaximoPasajeros() { return maximoPasajeros; }
-    public void setMaximoPasajeros(int m) { maximoPasajeros = m; }
+    public void setRecargoCharter(double r) { 
+    	recargoCharter = r; 
+    	}
+    
+    public int getMaximoPasajeros() { 
+    	return maximoPasajeros; 
+    	}
+    public void setMaximoPasajeros(int m) {
+    	maximoPasajeros = m; 
+    	}
 
     @Override
     public boolean agregarPasajero(Viajero b) {
